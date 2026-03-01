@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Student | ACT</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #eef2f7, #f8f9fa);
+        }
+        .card {
+            border-radius: 12px;
+            border: none;
+        }
+        .card-header {
+            background-color: #0d6efd;
+            color: white;
+            border-top-left-radius: 12px;
+            border-top-right-radius: 12px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container d-flex justify-content-center align-items-center min-vh-100">
+    <div class="card shadow-lg col-md-6">
+
+        <div class="card-header text-center py-3">
+            <h4 class="mb-0">Add New Student</h4>
+        </div>
+
+        <div class="card-body p-4">
+
+            <form method="POST" enctype="multipart/form-data">
+                {% csrf_token %}
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Student Name</label>
+                    <input type="text" class="form-control" name="studentname" placeholder="Enter full name" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Student Year</label>
+                    <input type="number" class="form-control" name="studentyear" placeholder="Enter year (e.g. 1,2,3,4)" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Department</label>
+                    <select class="form-select" name="studentdepartment" required>
+                        <option value="">Select Department</option>
+                        {% for department in  %}
+                            <option value="{{ department.id }}">
+                                {{ department.departmentname }}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Student Picture</label>
+                    <input type="file" class="form-control" name="studentpicture" required>
+                </div>
+
+                <div class="d-grid">
+                    <button type="submit" class="btn btn-primary btn-lg">
+                        Save Student
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
